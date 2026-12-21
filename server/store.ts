@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
+import pg from 'pg';
 import type {
   Cart,
   CartItem,
@@ -51,6 +52,7 @@ export class TwiggyStore {
   private confirmations = new Map<string, OrderConfirmation>();
 
   private dbFilePath: string;
+  private pgPool: pg.Pool | null = null;
   private listeners = new Map<string, Set<OrderListener>>();
   private timers = new Map<string, NodeJS.Timeout[]>();
 
@@ -58,6 +60,67 @@ export class TwiggyStore {
     this.dbFilePath = dbFilePath;
     this.loadDataset(datasetDir);
     this.loadState();
+  }
+
+  public async initPostgres(connectionString: string): Promise<void> {
+    this.pgPool = new pg.Pool({
+      connectionString,
+      ssl: { rejectUnauthorized: false },
+    });
+    await this.pgPool.query(`
+      CREATE TABLE IF NOT EXISTS twiggy_state (
+        id TEXT PRIMARY KEY,
+        payload JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    const result = await this.pgPool.query<{ payload: PersistedState }>(
+      `SELECT payload FROM twiggy_state WHERE id = 'main'`
+    );
+    if (result.rows.length > 0 && result.rows[0].payload) {
+      const raw = result.rows[0].payload;
+      for (const u of raw.users ?? []) {
+        this.users.set(u.id, u);
+        this.usersByEmail.set(u.email.toLowerCase(), u);
+      }
+      for (const [uid, c] of Object.entries(raw.carts ?? {})) {
+        this.carts.set(uid, c);
+      }
+      for (const o of raw.orders ?? []) {
+        this.orders.set(o.id, o);
+      }
+      for (const conf of raw.confirmations ?? []) {
+        this.confirmations.set(conf.id, conf);
+      }
+      console.log(`Loaded persisted state from Postgres (${this.users.size} users, ${this.orders.size} orders).`);
+    } else {
+      await this.flushPostgres();
+      console.log('Initialized empty Twiggy Genie state in Postgres.');
+    }
+  }
+
+  private buildPayload(): PersistedState {
+    return {
+      users: Array.from(this.users.values()),
+      carts: Object.fromEntries(this.carts.entries()),
+      orders: Array.from(this.orders.values()),
+      confirmations: Array.from(this.confirmations.values()),
+    };
+  }
+
+  private async flushPostgres(): Promise<void> {
+    if (!this.pgPool) return;
+    try {
+      const payload = this.buildPayload();
+      await this.pgPool.query(
+        `INSERT INTO twiggy_state (id, payload, updated_at)
+         VALUES ('main', $1::jsonb, NOW())
+         ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()`,
+        [JSON.stringify(payload)]
+      );
+    } catch (err) {
+      console.error('Postgres persist error:', err instanceof Error ? err.message : err);
+    }
   }
 
   private loadDataset(datasetDir: string) {
@@ -110,20 +173,18 @@ export class TwiggyStore {
   }
 
   private persist() {
+    const payload = this.buildPayload();
     try {
       const dir = path.dirname(this.dbFilePath);
       fs.mkdirSync(dir, { recursive: true });
-      const payload: PersistedState = {
-        users: Array.from(this.users.values()),
-        carts: Object.fromEntries(this.carts.entries()),
-        orders: Array.from(this.orders.values()),
-        confirmations: Array.from(this.confirmations.values()),
-      };
       const tmp = `${this.dbFilePath}.tmp`;
       fs.writeFileSync(tmp, JSON.stringify(payload, null, 2), 'utf-8');
       fs.renameSync(tmp, this.dbFilePath);
     } catch {
       // Non-fatal in read-only or ephemeral environments
+    }
+    if (this.pgPool) {
+      void this.flushPostgres();
     }
   }
 

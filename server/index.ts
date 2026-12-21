@@ -312,8 +312,19 @@ if (fs.existsSync(distDir)) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`Twiggy Genie server listening on http://localhost:${PORT}`);
-  console.log(`Seeded ${store.restaurants.length} restaurants and ${store.dishes.length} dishes.`);
-  console.log(`MCP endpoint ready at http://localhost:${PORT}/mcp`);
-});
+async function start() {
+  if (process.env.DATABASE_URL) {
+    try {
+      await store.initPostgres(process.env.DATABASE_URL);
+    } catch (err) {
+      console.error('Failed to connect to Postgres, falling back to local JSON store:', err);
+    }
+  }
+  app.listen(PORT, () => {
+    console.log(`Twiggy Genie server listening on http://localhost:${PORT}`);
+    console.log(`Seeded ${store.restaurants.length} restaurants and ${store.dishes.length} dishes.`);
+    console.log(`MCP endpoint ready at http://localhost:${PORT}/mcp`);
+  });
+}
+
+void start();
