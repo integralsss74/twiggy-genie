@@ -156,7 +156,7 @@ function getDishImage(dishName: string, cuisine: string, idx: number): string {
   return DISH_IMAGES[idx % DISH_IMAGES.length];
 }
 
-function renderFormattedText(text: string) {
+function renderInline(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
@@ -181,6 +181,57 @@ function renderFormattedText(text: string) {
     }
     return <React.Fragment key={idx}>{part}</React.Fragment>;
   });
+}
+
+function renderFormattedText(text: string) {
+  const lines = text.split('\n');
+  const blocks: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (line.startsWith('|') && line.endsWith('|') && i + 1 < lines.length && lines[i + 1].includes('---')) {
+      const parseRow = (r: string) =>
+        r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const headers = parseRow(line);
+      i += 2; // skip header + separator
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(parseRow(lines[i]));
+        i++;
+      }
+      blocks.push(
+        <div key={`t-${i}`} className="md-table-wrap">
+          <table className="md-table">
+            <thead>
+              <tr>
+                {headers.map((h, hi) => (
+                  <th key={hi}>{renderInline(h)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, ri) => (
+                <tr key={ri}>
+                  {row.map((cell, ci) => (
+                    <td key={ci}>{renderInline(cell)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    } else {
+      blocks.push(
+        <div key={`l-${i}`} style={{ minHeight: line === '' ? '0.6em' : undefined }}>
+          {renderInline(lines[i])}
+        </div>
+      );
+      i++;
+    }
+  }
+  return blocks;
 }
 
 function ToolTraceDrawer({ traces }: { traces: ToolTrace[] }) {

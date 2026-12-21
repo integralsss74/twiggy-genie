@@ -297,8 +297,41 @@ pre,
   border-radius: 16px;
   font-size: 0.91rem;
   line-height: 1.56;
-  white-space: pre-wrap;
   box-shadow: var(--shadow-xs);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.md-table-wrap {
+  margin: 8px 0;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  background: var(--surface);
+}
+
+.md-table th,
+.md-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.md-table th {
+  background: var(--surface-low);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.md-table tr:last-child td {
+  border-bottom: none;
 }
 
 .msg-row-user .msg-bubble {
