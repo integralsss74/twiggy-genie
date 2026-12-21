@@ -1,0 +1,433 @@
+{
+  "users": [
+    {
+      "id": "U_0f9d2779",
+      "email": "smoke-veg-1797843082643@twiggy.test",
+      "passwordHash": "$2a$10$Zy4LoMJGG5mKABwV5c5In..v/lpuG/TbmEA1s9PFVkPKp40qhhYgG",
+      "name": "Smoke Veg",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Bengaluru",
+      "budget": 500,
+      "address": {
+        "label": "Home",
+        "line": "Central Bengaluru",
+        "city": "Bengaluru",
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "createdAt": "2026-12-21T08:51:22.925Z"
+    },
+    {
+      "id": "U_61802992",
+      "email": "smoke-veg-1797847515120@twiggy.test",
+      "passwordHash": "$2a$10$Gpb8JdusOX1EDnK7SIlhMeEP7HydIRkTsQO9MOXDfnj8yDA0mTlvq",
+      "name": "Smoke Veg",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Bengaluru",
+      "budget": 500,
+      "address": {
+        "label": "Home",
+        "line": "Central Bengaluru",
+        "city": "Bengaluru",
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "createdAt": "2026-12-21T10:05:15.244Z"
+    },
+    {
+      "id": "U_d76429fd",
+      "email": "smoke-veg-1797848446736@twiggy.test",
+      "passwordHash": "$2a$10$uI6now3UgJlZliVJJbm5QOhkvul.aUyn4clXVXRIMEChhDWq.l5nO",
+      "name": "Smoke Veg",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Bengaluru",
+      "budget": 500,
+      "address": {
+        "label": "Home",
+        "line": "Central Bengaluru",
+        "city": "Bengaluru",
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "createdAt": "2026-12-21T10:20:46.842Z"
+    }
+  ],
+  "carts": {
+    "U_0f9d2779": {
+      "user_id": "U_0f9d2779",
+      "restaurant_id": "R001",
+      "items": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 8,
+          "prep_minutes": 10
+        }
+      ],
+      "updated_at": "2026-12-21T08:51:23.013Z"
+    },
+    "U_61802992": {
+      "user_id": "U_61802992",
+      "restaurant_id": "R001",
+      "items": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 8,
+          "prep_minutes": 10
+        }
+      ],
+      "updated_at": "2026-12-21T10:05:15.278Z"
+    },
+    "U_d76429fd": {
+      "user_id": "U_d76429fd",
+      "restaurant_id": "R001",
+      "items": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 8,
+          "prep_minutes": 10
+        }
+      ],
+      "updated_at": "2026-12-21T10:20:46.862Z"
+    }
+  },
+  "orders": [
+    {
+      "id": "ORD_BCA22250",
+      "user_id": "U_0f9d2779",
+      "confirmation_id": "CONF_666061EFBA02",
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "items": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 1,
+          "prep_minutes": 10
+        }
+      ],
+      "subtotal": 343,
+      "delivery_fee": 29,
+      "total": 372,
+      "eta_minutes": 43,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T08:51:22.971Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T08:51:23.006Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T08:51:22.971Z",
+      "updated_at": "2026-12-21T08:51:23.006Z"
+    },
+    {
+      "id": "ORD_89989812",
+      "user_id": "U_61802992",
+      "confirmation_id": "CONF_F7B912AEF924",
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "items": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 1,
+          "prep_minutes": 10
+        }
+      ],
+      "subtotal": 343,
+      "delivery_fee": 29,
+      "total": 372,
+      "eta_minutes": 43,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:05:15.256Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:05:15.271Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:05:15.256Z",
+      "updated_at": "2026-12-21T10:05:15.271Z"
+    },
+    {
+      "id": "ORD_52026D0C",
+      "user_id": "U_d76429fd",
+      "confirmation_id": "CONF_070DD067ED70",
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "items": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 1,
+          "prep_minutes": 10
+        }
+      ],
+      "subtotal": 343,
+      "delivery_fee": 29,
+      "total": 372,
+      "eta_minutes": 43,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:20:46.853Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:20:46.859Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:20:46.853Z",
+      "updated_at": "2026-12-21T10:20:46.859Z"
+    }
+  ],
+  "confirmations": [
+    {
+      "id": "CONF_666061EFBA02",
+      "user_id": "U_0f9d2779",
+      "cart_snapshot": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 1,
+          "prep_minutes": 10
+        }
+      ],
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "subtotal": 343,
+      "delivery_fee": 29,
+      "total": 372,
+      "eta_minutes": 43,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797843082963,
+      "expires_at": 1797843682963,
+      "used": true
+    },
+    {
+      "id": "CONF_BE4AF45117A7",
+      "user_id": "U_0f9d2779",
+      "cart_snapshot": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 8,
+          "prep_minutes": 10
+        }
+      ],
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "subtotal": 2744,
+      "delivery_fee": 29,
+      "total": 2773,
+      "eta_minutes": 43,
+      "requires_high_value_confirm": true,
+      "high_value_confirmed": false,
+      "created_at": 1797843083023,
+      "expires_at": 1797843683023,
+      "used": false
+    },
+    {
+      "id": "CONF_F7B912AEF924",
+      "user_id": "U_61802992",
+      "cart_snapshot": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 1,
+          "prep_minutes": 10
+        }
+      ],
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "subtotal": 343,
+      "delivery_fee": 29,
+      "total": 372,
+      "eta_minutes": 43,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797847515254,
+      "expires_at": 1797848115254,
+      "used": true
+    },
+    {
+      "id": "CONF_BCEAAEE93C60",
+      "user_id": "U_61802992",
+      "cart_snapshot": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 8,
+          "prep_minutes": 10
+        }
+      ],
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "subtotal": 2744,
+      "delivery_fee": 29,
+      "total": 2773,
+      "eta_minutes": 43,
+      "requires_high_value_confirm": true,
+      "high_value_confirmed": false,
+      "created_at": 1797847515280,
+      "expires_at": 1797848115280,
+      "used": false
+    },
+    {
+      "id": "CONF_070DD067ED70",
+      "user_id": "U_d76429fd",
+      "cart_snapshot": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 1,
+          "prep_minutes": 10
+        }
+      ],
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "subtotal": 343,
+      "delivery_fee": 29,
+      "total": 372,
+      "eta_minutes": 43,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797848446850,
+      "expires_at": 1797849046850,
+      "used": true
+    },
+    {
+      "id": "CONF_3F2390D348E5",
+      "user_id": "U_d76429fd",
+      "cart_snapshot": [
+        {
+          "dish_id": "D0001",
+          "restaurant_id": "R001",
+          "restaurant_name": "Chaat Hub 1",
+          "name": "Mysore Masala Dosa",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [],
+          "unit_price": 343,
+          "quantity": 8,
+          "prep_minutes": 10
+        }
+      ],
+      "restaurant_id": "R001",
+      "restaurant_name": "Chaat Hub 1",
+      "subtotal": 2744,
+      "delivery_fee": 29,
+      "total": 2773,
+      "eta_minutes": 43,
+      "requires_high_value_confirm": true,
+      "high_value_confirmed": false,
+      "created_at": 1797848446863,
+      "expires_at": 1797849046863,
+      "used": false
+    }
+  ]
+}

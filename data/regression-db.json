@@ -1,0 +1,1074 @@
+{
+  "users": [
+    {
+      "id": "U_46fb9f18",
+      "email": "reg-1797848444717@twiggy.test",
+      "passwordHash": "$2a$10$UC7RibCHZXeZL.6qzrAMBuQ3XtEXtpyudCXhJiRwkoTyWA/LLTxiK",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:20:44.819Z"
+    },
+    {
+      "id": "U_3e2d82fd",
+      "email": "reg-1797849506764@twiggy.test",
+      "passwordHash": "$2a$10$C.6sKdkueUotL.wzCEMsAOTPJ7sOgLFSA6exlGF1K6OyECjfuCzaK",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:38:26.895Z"
+    },
+    {
+      "id": "U_0d523acd",
+      "email": "reg-1797849676086@twiggy.test",
+      "passwordHash": "$2a$10$AdrX55zgdxlqe6odFyaPAOdH5hMp7Lxi.PH1oWHOigzOmSyuORare",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:41:16.186Z"
+    },
+    {
+      "id": "U_efb89d91",
+      "email": "reg-1797849742762@twiggy.test",
+      "passwordHash": "$2a$10$3OIZrFqSBA5PqvWfPJK2b.VxuN.Cwtl6Fcc0TGz..WKxDOIG260mG",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:42:22.855Z"
+    },
+    {
+      "id": "U_bfa9c144",
+      "email": "reg-1797850254380@twiggy.test",
+      "passwordHash": "$2a$10$FH06q4ja979m2D5bunfmAOmmSTIa5IWr0voaIdCTU9IH1BCMz0dRa",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:50:54.470Z"
+    },
+    {
+      "id": "U_69dba7a4",
+      "email": "reg-1797850363457@twiggy.test",
+      "passwordHash": "$2a$10$sEmJunHdMIAStY/KxoCRxez33CSAU1hSIbRbqFAJhgeazluu8rs2i",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:52:43.562Z"
+    },
+    {
+      "id": "U_1a836dab",
+      "email": "reg-1797850476756@twiggy.test",
+      "passwordHash": "$2a$10$.VQr1ykKmzHxg8W7TbQQL.N3Gi88XUF6vFrihjW/v/aH4x/tZvGLq",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:54:36.885Z"
+    },
+    {
+      "id": "U_bf06bf8e",
+      "email": "reg-1797850659962@twiggy.test",
+      "passwordHash": "$2a$10$.ihiuxlaljPXqknjN8jJMO6WoJp1ISsQ65AQXV7srQStHlLmyOyVy",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T10:57:40.071Z"
+    }
+  ],
+  "carts": {
+    "U_46fb9f18": {
+      "user_id": "U_46fb9f18",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:20:44.858Z"
+    },
+    "U_3e2d82fd": {
+      "user_id": "U_3e2d82fd",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:38:26.941Z"
+    },
+    "U_0d523acd": {
+      "user_id": "U_0d523acd",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:41:16.229Z"
+    },
+    "U_efb89d91": {
+      "user_id": "U_efb89d91",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:42:22.890Z"
+    },
+    "U_bfa9c144": {
+      "user_id": "U_bfa9c144",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:50:54.516Z"
+    },
+    "U_69dba7a4": {
+      "user_id": "U_69dba7a4",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:52:43.614Z"
+    },
+    "U_1a836dab": {
+      "user_id": "U_1a836dab",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:54:36.926Z"
+    },
+    "U_bf06bf8e": {
+      "user_id": "U_bf06bf8e",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T10:57:40.127Z"
+    }
+  },
+  "orders": [
+    {
+      "id": "ORD_CDB077F7",
+      "user_id": "U_46fb9f18",
+      "confirmation_id": "CONF_BFFE762C9A5F",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:20:44.854Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:20:44.868Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:20:44.854Z",
+      "updated_at": "2026-12-21T10:20:44.868Z"
+    },
+    {
+      "id": "ORD_B17EA4D8",
+      "user_id": "U_3e2d82fd",
+      "confirmation_id": "CONF_CCD001B2BF9A",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:38:26.937Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:38:26.952Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:38:26.937Z",
+      "updated_at": "2026-12-21T10:38:26.952Z"
+    },
+    {
+      "id": "ORD_F5EDDD12",
+      "user_id": "U_0d523acd",
+      "confirmation_id": "CONF_505174800F74",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:41:16.225Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:41:16.239Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:41:16.225Z",
+      "updated_at": "2026-12-21T10:41:16.239Z"
+    },
+    {
+      "id": "ORD_A03EF128",
+      "user_id": "U_efb89d91",
+      "confirmation_id": "CONF_0713007CFE2C",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:42:22.887Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:42:22.900Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:42:22.887Z",
+      "updated_at": "2026-12-21T10:42:22.900Z"
+    },
+    {
+      "id": "ORD_A5A2BF0C",
+      "user_id": "U_bfa9c144",
+      "confirmation_id": "CONF_08A461593D95",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:50:54.512Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:50:54.526Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:50:54.512Z",
+      "updated_at": "2026-12-21T10:50:54.526Z"
+    },
+    {
+      "id": "ORD_7E2F42FF",
+      "user_id": "U_69dba7a4",
+      "confirmation_id": "CONF_D76B9E41921C",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:52:43.609Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:52:43.623Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:52:43.609Z",
+      "updated_at": "2026-12-21T10:52:43.623Z"
+    },
+    {
+      "id": "ORD_12E6777D",
+      "user_id": "U_1a836dab",
+      "confirmation_id": "CONF_DE754B500051",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:54:36.922Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:54:36.937Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:54:36.922Z",
+      "updated_at": "2026-12-21T10:54:36.937Z"
+    },
+    {
+      "id": "ORD_EB661F9E",
+      "user_id": "U_bf06bf8e",
+      "confirmation_id": "CONF_BB87EDD63097",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T10:57:40.123Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T10:57:40.138Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T10:57:40.123Z",
+      "updated_at": "2026-12-21T10:57:40.138Z"
+    }
+  ],
+  "confirmations": [
+    {
+      "id": "CONF_85823619AD64",
+      "user_id": "U_46fb9f18",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797848444841,
+      "expires_at": 1797849044841,
+      "used": false
+    },
+    {
+      "id": "CONF_BFFE762C9A5F",
+      "user_id": "U_46fb9f18",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797848444850,
+      "expires_at": 1797849044850,
+      "used": true
+    },
+    {
+      "id": "CONF_ABBE78B91A16",
+      "user_id": "U_3e2d82fd",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797849506924,
+      "expires_at": 1797850106924,
+      "used": false
+    },
+    {
+      "id": "CONF_CCD001B2BF9A",
+      "user_id": "U_3e2d82fd",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797849506932,
+      "expires_at": 1797850106932,
+      "used": true
+    },
+    {
+      "id": "CONF_10ED8EDC1D4F",
+      "user_id": "U_0d523acd",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797849676211,
+      "expires_at": 1797850276211,
+      "used": false
+    },
+    {
+      "id": "CONF_505174800F74",
+      "user_id": "U_0d523acd",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797849676220,
+      "expires_at": 1797850276220,
+      "used": true
+    },
+    {
+      "id": "CONF_D73B2FE31C96",
+      "user_id": "U_efb89d91",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797849742872,
+      "expires_at": 1797850342872,
+      "used": false
+    },
+    {
+      "id": "CONF_0713007CFE2C",
+      "user_id": "U_efb89d91",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797849742881,
+      "expires_at": 1797850342881,
+      "used": true
+    },
+    {
+      "id": "CONF_39189CD5E8B7",
+      "user_id": "U_bfa9c144",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850254499,
+      "expires_at": 1797850854499,
+      "used": false
+    },
+    {
+      "id": "CONF_08A461593D95",
+      "user_id": "U_bfa9c144",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850254507,
+      "expires_at": 1797850854507,
+      "used": true
+    },
+    {
+      "id": "CONF_67D7D754BADB",
+      "user_id": "U_69dba7a4",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850363593,
+      "expires_at": 1797850963593,
+      "used": false
+    },
+    {
+      "id": "CONF_D76B9E41921C",
+      "user_id": "U_69dba7a4",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850363603,
+      "expires_at": 1797850963603,
+      "used": true
+    },
+    {
+      "id": "CONF_AAE3418FDC04",
+      "user_id": "U_1a836dab",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850476906,
+      "expires_at": 1797851076906,
+      "used": false
+    },
+    {
+      "id": "CONF_DE754B500051",
+      "user_id": "U_1a836dab",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850476916,
+      "expires_at": 1797851076916,
+      "used": true
+    },
+    {
+      "id": "CONF_2B7B9783B7FB",
+      "user_id": "U_bf06bf8e",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850660107,
+      "expires_at": 1797851260107,
+      "used": false
+    },
+    {
+      "id": "CONF_BB87EDD63097",
+      "user_id": "U_bf06bf8e",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797850660117,
+      "expires_at": 1797851260117,
+      "used": true
+    }
+  ]
+}
