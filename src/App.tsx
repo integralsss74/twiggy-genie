@@ -17,6 +17,10 @@ import {
   CheckCircle2,
   AlertTriangle,
   MapPin,
+  Mic,
+  MicOff,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 
 type Diet = 'veg' | 'jain' | 'eggetarian' | 'nonveg';
@@ -91,13 +95,21 @@ interface Order {
 const TOKEN_KEY = 'twiggy_token';
 const CITIES = ['Bengaluru', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai', 'Pune'];
 const ORDER_STEPS = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'];
-const QUICK_PROMPTS = [
-  'spicy food?',
-  'order something under 300 in 30 minutes',
-  'something nice',
-  'make it two',
-  'swap for something less spicy',
-];
+function getTimeOfDayPrompts(): string[] {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 11) {
+    return ['dosa for breakfast?', 'light veg breakfast', 'something under 250', 'my usual', 'spicy food?'];
+  }
+  if (hour >= 11 && hour < 16) {
+    return ['biryani for lunch?', 'spicy food?', 'order something under 300', 'my usual', 'something nice'];
+  }
+  if (hour >= 16 && hour < 19) {
+    return ['pani puri or chaat?', 'kuch teekha', 'something under 200', 'my usual', 'help'];
+  }
+  return ['spicy dinner?', 'biryani under 300', 'kuch teekha', 'my usual', 'swap for something less spicy'];
+}
+
+const QUICK_PROMPTS = getTimeOfDayPrompts();
 
 const DISH_IMAGES = [
   '/images/image_3.png', // Biryani
@@ -194,6 +206,8 @@ export default function App() {
   ]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceOut, setVoiceOut] = useState(false);
   const [cart, setCart] = useState<CartSummary | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [activeStreamOrderId, setActiveStreamOrderId] = useState<string | null>(null);
@@ -321,6 +335,11 @@ export default function App() {
           recommendations: data.recommendations ?? [],
         },
       ]);
+      if (voiceOut && data.reply && 'speechSynthesis' in window) {
+        const cleanSpeech = String(data.reply).replace(/[*_`#]/g, '').replace(/\n+/g, '. ');
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(cleanSpeech));
+      }
       if (data.cart) setCart(data.cart);
       if (data.orders) {
         setOrders(data.orders);
@@ -329,6 +348,35 @@ export default function App() {
     } finally {
       setSending(false);
     }
+  };
+
+  const toggleVoiceInput = () => {
+    const SpeechRec =
+      (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown }).SpeechRecognition ||
+      (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
+    if (!SpeechRec) {
+      alert('Voice input is supported in Chrome / Edge browsers.');
+      return;
+    }
+    const rec = new SpeechRec() as {
+      lang: string;
+      interimResults: boolean;
+      onstart: () => void;
+      onend: () => void;
+      onerror: () => void;
+      onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+      start: () => void;
+    };
+    rec.lang = 'en-IN';
+    rec.interimResults = false;
+    rec.onstart = () => setListening(true);
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    rec.onresult = (e) => {
+      const transcript = e.results?.[0]?.[0]?.transcript;
+      if (transcript) setInput(transcript);
+    };
+    rec.start();
   };
 
   const clearCart = async () => {
@@ -515,7 +563,18 @@ export default function App() {
             <span className="status-dot" />
             Genie Assistant
           </div>
-          <span className="pill pill-accent">/mcp connected</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setVoiceOut((v) => !v)}
+              title="Toggle voice replies"
+            >
+              {voiceOut ? <Volume2 size={14} color="#a53400" /> : <VolumeX size={14} />}
+              {voiceOut ? 'Voice On' : 'Voice Off'}
+            </button>
+            <span className="pill pill-accent">/mcp connected</span>
+          </div>
         </header>
 
         <div className="messages">
@@ -592,8 +651,17 @@ export default function App() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
-              placeholder='Ask Genie: "spicy food?" or "order paneer biryani under 300"'
+              placeholder='Ask Genie: "spicy food?" or "kuch teekha"'
             />
+            <button
+              type="button"
+              className="btn btn-icon"
+              onClick={toggleVoiceInput}
+              title="Voice input (en-IN)"
+              style={listening ? { borderColor: '#a53400', color: '#a53400', background: '#fedbd0' } : undefined}
+            >
+              {listening ? <MicOff size={15} /> : <Mic size={15} />}
+            </button>
             <button className="btn btn-primary" onClick={() => sendMessage()} disabled={sending}>
               <Send size={14} /> Send
             </button>

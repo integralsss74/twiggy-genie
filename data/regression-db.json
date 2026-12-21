@@ -159,6 +159,26 @@
         "lng": 72.8777
       },
       "createdAt": "2026-12-21T10:57:40.071Z"
+    },
+    {
+      "id": "U_4f3cbcb0",
+      "email": "reg-1797854939323@twiggy.test",
+      "passwordHash": "$2a$10$jJbzG9oHQDLqtWkfmxKfku/6PA0nRLut3Pk4SMsr3DsAMh5WToqAC",
+      "name": "Regression User",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Mumbai",
+      "budget": 400,
+      "address": {
+        "label": "Home",
+        "line": "Central Mumbai",
+        "city": "Mumbai",
+        "lat": 19.076,
+        "lng": 72.8777
+      },
+      "createdAt": "2026-12-21T12:08:59.428Z"
     }
   ],
   "carts": {
@@ -209,6 +229,12 @@
       "restaurant_id": null,
       "items": [],
       "updated_at": "2026-12-21T10:57:40.127Z"
+    },
+    "U_4f3cbcb0": {
+      "user_id": "U_4f3cbcb0",
+      "restaurant_id": null,
+      "items": [],
+      "updated_at": "2026-12-21T12:08:59.467Z"
     }
   },
   "orders": [
@@ -555,6 +581,49 @@
       ],
       "created_at": "2026-12-21T10:57:40.123Z",
       "updated_at": "2026-12-21T10:57:40.138Z"
+    },
+    {
+      "id": "ORD_BDE39FD0",
+      "user_id": "U_4f3cbcb0",
+      "confirmation_id": "CONF_2BFDCFAC17A3",
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "items": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "status": "CANCELLED",
+      "timeline": [
+        {
+          "status": "PLACED",
+          "at": "2026-12-21T12:08:59.464Z",
+          "note": "Order placed and sent to restaurant."
+        },
+        {
+          "status": "CANCELLED",
+          "at": "2026-12-21T12:08:59.476Z",
+          "note": "Order cancelled by user."
+        }
+      ],
+      "created_at": "2026-12-21T12:08:59.464Z",
+      "updated_at": "2026-12-21T12:08:59.476Z"
     }
   ],
   "confirmations": [
@@ -1068,6 +1137,70 @@
       "high_value_confirmed": false,
       "created_at": 1797850660117,
       "expires_at": 1797851260117,
+      "used": true
+    },
+    {
+      "id": "CONF_5E1A993828F7",
+      "user_id": "U_4f3cbcb0",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797854939454,
+      "expires_at": 1797855539454,
+      "used": false
+    },
+    {
+      "id": "CONF_2BFDCFAC17A3",
+      "user_id": "U_4f3cbcb0",
+      "cart_snapshot": [
+        {
+          "dish_id": "D1228",
+          "restaurant_id": "R050",
+          "restaurant_name": "Spice Point 50",
+          "name": "Pani Puri",
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+            "gluten"
+          ],
+          "unit_price": 136,
+          "quantity": 2,
+          "prep_minutes": 20
+        }
+      ],
+      "restaurant_id": "R050",
+      "restaurant_name": "Spice Point 50",
+      "subtotal": 272,
+      "delivery_fee": 29,
+      "total": 301,
+      "eta_minutes": 33,
+      "requires_high_value_confirm": false,
+      "high_value_confirmed": false,
+      "created_at": 1797854939460,
+      "expires_at": 1797855539460,
       "used": true
     }
   ]

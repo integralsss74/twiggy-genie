@@ -136,8 +136,22 @@ function extractDishQuery(text: string): string {
     .trim();
 }
 
+function normalizeHinglish(text: string): string {
+  return text
+    .replace(/\b(bhook lagi hai|bhookh lagi hai|kuch khana hai|kuchh khana hai)\b/gi, 'hungry')
+    .replace(/\b(kuch acha|kuchh acha|kuch accha|kuchh accha|kuch badhiya|kuchh badhiya)\b/gi, 'something nice')
+    .replace(/\b(kuch meetha|kuchh meetha|meetha|mithai|mitha)\b/gi, 'sweet dessert')
+    .replace(/\b(teekha|tikha|chatpata|masaledar)\b/gi, 'spicy')
+    .replace(/\b(kam spicy|thoda mild|halka)\b/gi, 'less spicy')
+    .replace(/\b(do kar do|do kr do|double kar do)\b/gi, 'make it two')
+    .replace(/\b(mera usual|wahi purana)\b/gi, 'my usual')
+    .replace(/\b(aur dikhao|aur options|aur)\b/gi, 'more')
+    .replace(/\b(haan|ha|theek hai|thik hai|kar do|order kar do)\b/gi, 'yes')
+    .replace(/\b(sasta|budget mein)\b/gi, 'under 250');
+}
+
 export function classifyIntent(text: string, state: AgentSessionState): AgentIntent {
-  const trimmed = text.trim();
+  const trimmed = normalizeHinglish(text).trim();
   if (HELP_PATTERN.test(trimmed)) return 'help';
   if (state.pendingConfirmationId && YES_PATTERN.test(trimmed)) return 'confirm';
   if (CANCEL_ORDER_PATTERN.test(trimmed)) return 'cancel';
@@ -303,7 +317,7 @@ export async function runGenieAgent(params: {
   const tools = createTwiggyTools(store);
   const traces: ToolTrace[] = [];
   const nextState: AgentSessionState = { ...state };
-  const trimmed = message.trim();
+  const trimmed = normalizeHinglish(message).trim();
   const lower = trimmed.toLowerCase();
 
   const intent = classifyIntent(trimmed, nextState);
