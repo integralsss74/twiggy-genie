@@ -5,7 +5,7 @@
 - **Live App:** https://twiggy-genie-b8sd.onrender.com
 - **MCP Endpoint:** `https://twiggy-genie-b8sd.onrender.com/mcp`
 - **GitHub Repo:** https://github.com/integralsss74/twiggy-genie
-- - **Dataset link:** https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip 
+- **Dataset link:** https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip 
 
 Twiggy Genie is a full-stack food-ordering platform built for **India AI Open, Round 2 — AI Engineer (Build)**. It includes a Commerce API (seeded with all 120 restaurants and 3,000 dishes), a remote Streamable HTTP MCP server (`/mcp`), and a 3-panel React AI chat app powered by **Groq (`openai/gpt-oss-120b`)** with a safe deterministic fallback and **Neon Postgres** persistence.
 
