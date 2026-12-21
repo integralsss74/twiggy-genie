@@ -96,8 +96,47 @@ npm run eval     # Runs 30 sample intents from intents.json end to end
 
 ---
 
+## Architecture Diagram
+
+```mermaid
+flowchart TD
+  U["User (Browser / Voice / Hinglish)"] --> UI["React + Vite 3-Panel UI (src/App.tsx)"]
+  E["External MCP Clients (Claude / Cursor / Eval Tests)"] --> MCP["Remote MCP Server (/mcp, Streamable HTTP)"]
+  UI --> API["Express API (server/index.ts)"]
+  API --> AGENT["Genie Agent (server/agent.ts)<br/>Groq LLM + Deterministic Fallback"]
+  AGENT --> TOOLS["Shared Tool Layer (server/tools.ts)<br/>8 Typed Zod Tools"]
+  MCP --> TOOLS
+  API --> TOOLS
+  TOOLS --> GUARD["Code-Level Guardrails (server/guardrails.ts)"]
+  GUARD --> STORE["Store + Order Simulator (server/store.ts)"]
+  STORE --> PG["Neon Postgres (DATABASE_URL)<br/>+ Local JSON Fallback"]
+  STORE -. "SSE Live Updates" .-> UI
+```
+
+---
+
+## Confirmation ID Lifecycle & Ask-vs-Act Logic
+
+- **Why `confirmation_id` lives in code:** LLMs can skip confirmation steps or be manipulated by prompt injections. `preview_order` mints a server-side `CONF_...` ID bound to `user_id`, valid for **10 minutes**, and **single-use** (`used: true` once ordered). `place_order` rejects missing, fake, expired, reused, or wrong-user IDs.
+- **Ask vs. act:**
+  - *Ambiguous* (e.g. `"something nice"`, `"make it two"` on empty cart) → asks **one clarifying question**, cart stays empty.
+  - *Discovery* (e.g. `"spicy food?"`, `"biryani"`) → returns matching options without modifying the cart.
+  - *Ordering* → always calls `preview_order` and waits for explicit **`"yes"`** (and a second confirmation above **₹2,000**).
+
+---
+
 ## Features Built
 - **Core (M1–M6):** Auth & profile, Commerce API + simulator, remote `/mcp` server, multi-turn Genie agent, code-level guardrails, reproducible evals.
 - **Good-to-have (G1–G3):** Collapsible MCP tool trace, `"my usual"` preference memory, live SSE order tracking.
 - **Bonus:** Voice ordering (`en-IN` speech in/out), Hinglish support (`"kuch teekha"`, `"kuchh meetha"`, `"do kar do"`), time-of-day suggestions.
 - **Stack:** React + Vite, Node.js + Express + TypeScript, **Neon Postgres**, `@modelcontextprotocol/sdk`, **Groq (`openai/gpt-oss-120b`)** + deterministic fallback.
+
+---
+
+## AI Assistance, Verification & Known Limitations
+- **How AI helped vs. what was verified manually:** AI assisted with scaffolding, UI polish, and boilerplate. Every critical flow was verified directly against the running app and tests: smoke tests (`npm test`), multi-turn regression tests (`npm run test:agent`), 30-intent evals (`npm run eval`), real browser testing, and live Render + Neon Postgres + Groq log checks.
+- **Known limitations & trade-offs:**
+  - Groq’s free tier has an **8,000 TPM** rate limit; on `429` errors, Genie gracefully falls back to the deterministic agent.
+  - Restaurant state uses a single JSONB row (`twiggy_state`) in Neon Postgres for simplicity and zero-migration deploys rather than normalized multi-table SQL.
+  - Only 4 local food photos are bundled (`image_3.png`–`image_6.png`), mapped by dish name keywords with cuisine fallback.
+  - Order lifecycle progression is simulated with server timers (~48 seconds from `PLACED` to `DELIVERED`).
