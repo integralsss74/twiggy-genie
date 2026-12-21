@@ -21,6 +21,8 @@ import {
   MicOff,
   Volume2,
   VolumeX,
+  UtensilsCrossed,
+  ArrowLeft,
 } from 'lucide-react';
 
 type Diet = 'veg' | 'jain' | 'eggetarian' | 'nonveg';
@@ -92,6 +94,28 @@ interface Order {
   timeline: Array<{ status: string; at: string; note: string }>;
 }
 
+interface RestaurantSummary {
+  id: string;
+  name: string;
+  cuisine: string;
+  rating: number;
+  eta_minutes: number;
+  price_band: number;
+  matching_dish_count: number;
+}
+
+interface MenuDish {
+  id: string;
+  restaurant_id: string;
+  name: string;
+  price: number;
+  spice_level: number;
+  prep_minutes: number;
+  rating: number;
+  veg_type: string;
+  jain_friendly: boolean;
+}
+
 const TOKEN_KEY = 'twiggy_token';
 const CITIES = ['Bengaluru', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai', 'Pune'];
 const ORDER_STEPS = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'];
@@ -119,11 +143,16 @@ const DISH_IMAGES = [
 ];
 
 function getDishImage(dishName: string, cuisine: string, idx: number): string {
-  const key = `${dishName} ${cuisine}`.toLowerCase();
-  if (/dosa|idli|vada|upma|sambar|uttapam|south indian/.test(key)) return '/images/image_6.png';
-  if (/biryani|pulao|rice/.test(key)) return '/images/image_3.png';
-  if (/noodle|chinese|manchurian|momos|ramen|soup/.test(key)) return '/images/image_5.png';
-  if (/paneer|tikka|bowl|salad|healthy|curry|masala|chaat|pani puri|pav bhaji|street food/.test(key)) return '/images/image_4.png';
+  const name = dishName.toLowerCase();
+  if (/dosa|idli|vada|upma|sambar|uttapam/.test(name)) return '/images/image_6.png';
+  if (/biryani|pulao|fried rice|rice/.test(name)) return '/images/image_3.png';
+  if (/noodle|ramen|momos|soup/.test(name)) return '/images/image_5.png';
+  if (/paneer|tikka|bowl|salad|curry|masala|chaat|pani puri|pav bhaji|manchurian/.test(name)) return '/images/image_4.png';
+  const c = cuisine.toLowerCase();
+  if (/south indian/.test(c)) return '/images/image_6.png';
+  if (/biryani/.test(c)) return '/images/image_3.png';
+  if (/chinese/.test(c)) return '/images/image_5.png';
+  if (/healthy|street food|north indian/.test(c)) return '/images/image_4.png';
   return DISH_IMAGES[idx % DISH_IMAGES.length];
 }
 
@@ -211,6 +240,11 @@ export default function App() {
   const [cart, setCart] = useState<CartSummary | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [activeStreamOrderId, setActiveStreamOrderId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'chat' | 'menu'>('chat');
+  const [restaurants, setRestaurants] = useState<RestaurantSummary[]>([]);
+  const [selectedRest, setSelectedRest] = useState<RestaurantSummary | null>(null);
+  const [menuDishes, setMenuDishes] = useState<MenuDish[]>([]);
+  const [loadingMenu, setLoadingMenu] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
   const authHeaders = (t = token): HeadersInit => ({
@@ -379,6 +413,50 @@ export default function App() {
     rec.start();
   };
 
+  const openMenuTab = async () => {
+    setActiveTab('menu');
+    setSelectedRest(null);
+    if (!token) return;
+    setLoadingMenu(true);
+    try {
+      const res = await fetch('/api/restaurants?limit=20', { headers: authHeaders() });
+      if (res.ok) {
+        const data = await res.json();
+        setRestaurants(data.restaurants ?? []);
+      }
+    } finally {
+      setLoadingMenu(false);
+    }
+  };
+
+  const openRestaurantMenu = async (rest: RestaurantSummary) => {
+    setSelectedRest(rest);
+    setLoadingMenu(true);
+    try {
+      const res = await fetch(`/api/restaurants/${rest.id}/menu`, { headers: authHeaders() });
+      if (res.ok) {
+        const data = await res.json();
+        setMenuDishes(data.dishes ?? []);
+      }
+    } finally {
+      setLoadingMenu(false);
+    }
+  };
+
+  const addDishDirectly = async (dish: MenuDish) => {
+    const res = await fetch('/api/cart/items', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ dish_id: dish.id, quantity: 1, replace_cart: true }),
+    });
+    const data = await res.json();
+    if (res.ok && data.cart) {
+      setCart(data.cart);
+    } else {
+      alert(data.error || 'Could not add dish to cart.');
+    }
+  };
+
   const clearCart = async () => {
     const res = await fetch('/api/cart', { method: 'DELETE', headers: authHeaders() });
     if (res.ok) setCart((await res.json()).cart);
@@ -513,13 +591,24 @@ export default function App() {
         </div>
 
         <nav className="nav-links">
-          <button className="nav-item active" type="button">
+          <button
+            className={`nav-item ${activeTab === 'chat' ? 'active' : ''}`}
+            type="button"
+            onClick={() => setActiveTab('chat')}
+          >
             <MessageSquare size={17} /> Genie Chat
           </button>
-          <button className="nav-item" type="button" onClick={() => sendMessage('spicy food?')}>
+          <button
+            className={`nav-item ${activeTab === 'menu' ? 'active' : ''}`}
+            type="button"
+            onClick={openMenuTab}
+          >
+            <UtensilsCrossed size={17} /> Menu
+          </button>
+          <button className="nav-item" type="button" onClick={() => { setActiveTab('chat'); sendMessage('spicy food?'); }}>
             <Flame size={17} /> Spicy Picks
           </button>
-          <button className="nav-item" type="button" onClick={() => sendMessage('suggest something under 300')}>
+          <button className="nav-item" type="button" onClick={() => { setActiveTab('chat'); sendMessage('suggest something under 300'); }}>
             <Star size={17} /> Under ₹300
           </button>
         </nav>
@@ -556,8 +645,107 @@ export default function App() {
         </div>
       </aside>
 
-      {/* Center AI Conversation */}
+      {/* Center Panel: Genie Chat or Browse Menu */}
       <main className="center-pane">
+        {activeTab === 'menu' ? (
+          <>
+            <header className="chat-header">
+              <div className="chat-header-title">
+                {selectedRest ? (
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-icon"
+                      onClick={() => setSelectedRest(null)}
+                      title="Back to restaurants"
+                    >
+                      <ArrowLeft size={15} />
+                    </button>
+                    {selectedRest.name} · {selectedRest.cuisine}
+                  </>
+                ) : (
+                  <>
+                    <UtensilsCrossed size={16} color="#a53400" />
+                    Restaurants in {user.city}
+                  </>
+                )}
+              </div>
+              <span className="pill pill-safe">{user.diet} safe</span>
+            </header>
+
+            <div className="messages">
+              {loadingMenu ? (
+                <div className="skeleton-card">
+                  <div className="skeleton-line" style={{ width: '70%' }} />
+                  <div className="skeleton-line" style={{ width: '45%' }} />
+                </div>
+              ) : !selectedRest ? (
+                <div className="rec-grid" style={{ maxWidth: '100%' }}>
+                  {restaurants.map((rest) => (
+                    <div key={rest.id} className="rec-card">
+                      <div className="rec-body">
+                        <div className="rec-top">
+                          <div className="rec-dish">{rest.name}</div>
+                          <div className="rec-price">
+                            <Star size={12} color="#9a5b00" /> {rest.rating}
+                          </div>
+                        </div>
+                        <div className="rec-rest">{rest.cuisine}</div>
+                        <div className="rec-meta">
+                          <span><Clock size={11} /> {rest.eta_minutes}m</span>
+                          <span>{rest.matching_dish_count} safe dishes</span>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          style={{ marginTop: 'auto', width: '100%' }}
+                          onClick={() => openRestaurantMenu(rest)}
+                        >
+                          View menu
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="rec-grid" style={{ maxWidth: '100%' }}>
+                  {menuDishes.map((dish, idx) => (
+                    <div key={dish.id} className="rec-card">
+                      <div className="rec-img-wrap">
+                        <img
+                          className="rec-img"
+                          src={getDishImage(dish.name, selectedRest.cuisine, idx)}
+                          alt={dish.name}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="rec-body">
+                        <div className="rec-top">
+                          <div className="rec-dish">{dish.name}</div>
+                          <div className="rec-price">₹{dish.price}</div>
+                        </div>
+                        <div className="rec-meta">
+                          <span><Flame size={11} color="#a53400" /> {dish.spice_level}/5</span>
+                          <span><Clock size={11} /> {dish.prep_minutes}m</span>
+                          <span><Star size={11} color="#9a5b00" /> {dish.rating}</span>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          style={{ marginTop: 'auto', width: '100%' }}
+                          onClick={() => addDishDirectly(dish)}
+                        >
+                          <Plus size={13} /> Add to cart
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </>
+        ) : (
+        <>
         <header className="chat-header">
           <div className="chat-header-title">
             <span className="status-dot" />
@@ -667,6 +855,8 @@ export default function App() {
             </button>
           </div>
         </div>
+        </>
+        )}
       </main>
 
       {/* Right Cart & Live Orders Panel */}
