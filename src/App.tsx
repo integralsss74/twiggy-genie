@@ -356,7 +356,10 @@ export default function App() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: authHeaders(),
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({
+          message: text,
+          history: messages.slice(-8).map((m) => ({ role: m.role, content: m.content })),
+        }),
       });
       const data = await res.json();
       setMessages((prev) => [
