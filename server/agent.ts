@@ -467,7 +467,11 @@ async function runLlmAgent(params: {
           temperature: 0.2,
         }),
       });
-      if (!resp.ok) return null;
+      if (!resp.ok) {
+        const errBody = await resp.text().catch(() => '');
+        console.error(`[LLM] ${resp.status} error from ${baseUrl} (model=${model}):`, errBody.slice(0, 300));
+        return null;
+      }
       const data = (await resp.json()) as {
         choices?: Array<{
           message?: {
@@ -516,7 +520,8 @@ async function runLlmAgent(params: {
         });
       }
     }
-  } catch {
+  } catch (err) {
+    console.error('[LLM] request failed:', err instanceof Error ? err.message : err);
     return null;
   }
   return null;
