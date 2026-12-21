@@ -457,6 +457,53 @@ export default function App() {
     }
   };
 
+  const confirmAndPlaceCartOrder = async () => {
+    if (!cart || !token || sending || cart.items.length === 0) return;
+    if (cart.exceeds_user_budget) return;
+    setSending(true);
+    try {
+      const prevRes = await fetch('/api/orders/preview', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ tip: 0 }),
+      });
+      const prevData = await prevRes.json();
+      if (!prevRes.ok || !prevData.ok) {
+        alert(prevData.error || 'Could not preview order.');
+        return;
+      }
+
+      const placeRes = await fetch('/api/orders', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          confirmation_id: prevData.confirmation_id,
+          high_value_confirmed: Boolean(prevData.requires_high_value_confirm),
+        }),
+      });
+      const placeData = await placeRes.json();
+      if (!placeRes.ok || !placeData.ok) {
+        alert(placeData.error || 'Could not place order.');
+        return;
+      }
+
+      const order: Order = placeData.order;
+      setOrders((prev) => [order, ...prev]);
+      setActiveStreamOrderId(order.id);
+      setCart((await (await fetch('/api/cart', { headers: authHeaders() })).json()).cart);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `${Date.now()}-order`,
+          role: 'assistant',
+          content: `Order **${order.id}** placed from **${order.restaurant_name}** for **₹${order.total}**! Estimated delivery in **${order.eta_minutes} min**. Tracking live updates now.`,
+        },
+      ]);
+    } finally {
+      setSending(false);
+    }
+  };
+
   const clearCart = async () => {
     const res = await fetch('/api/cart', { method: 'DELETE', headers: authHeaders() });
     if (res.ok) setCart((await res.json()).cart);
@@ -917,9 +964,7 @@ export default function App() {
               <button
                 className="btn btn-primary"
                 style={{ width: '100%', marginTop: 12 }}
-                onClick={() =>
-                  sendMessage(cart.exceeds_high_value_threshold ? 'yes confirm' : 'yes')
-                }
+                onClick={confirmAndPlaceCartOrder}
                 disabled={sending || Boolean(cart.exceeds_user_budget)}
               >
                 <CheckCircle2 size={15} />{' '}
