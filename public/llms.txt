@@ -1,0 +1,8 @@
+# Twiggy Genie
+
+> AI-first food ordering platform exposing a remote Streamable HTTP MCP server at `/mcp`.
+
+## Endpoints
+- `POST /api/eval/token`: Create an isolated test user (`diet`, `allergens`, `city`, `budget`) and return a bearer token.
+- `POST /mcp`: Streamable HTTP MCP server exposing `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, and `cancel_order`.
+- `GET /api/health`: Service health and seeded dataset counts (120 restaurants, 3,000 dishes).

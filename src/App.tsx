@@ -530,7 +530,7 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="auth-page">
+      <main className="auth-page">
         <form className="auth-card" onSubmit={handleAuth}>
           <div className="brand-block">
             <div className="brand-icon">
@@ -549,27 +549,27 @@ export default function App() {
 
           {authMode === 'signup' && (
             <div className="field">
-              <label>Full name</label>
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Maryam" required />
+              <label htmlFor="auth-name">Full name</label>
+              <input id="auth-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Maryam" required />
             </div>
           )}
 
           <div className="field">
-            <label>Email</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+            <label htmlFor="auth-email">Email</label>
+            <input id="auth-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
           </div>
 
           <div className="field">
-            <label>Password</label>
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 6 characters" required />
+            <label htmlFor="auth-password">Password</label>
+            <input id="auth-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 6 characters" required />
           </div>
 
           {authMode === 'signup' && (
             <>
               <div className="row-2">
                 <div className="field">
-                  <label>Diet preference</label>
-                  <select value={diet} onChange={(e) => setDiet(e.target.value as Diet)}>
+                  <label htmlFor="auth-diet">Diet preference</label>
+                  <select id="auth-diet" value={diet} onChange={(e) => setDiet(e.target.value as Diet)}>
                     <option value="veg">Vegetarian</option>
                     <option value="jain">Jain</option>
                     <option value="eggetarian">Eggetarian</option>
@@ -577,8 +577,8 @@ export default function App() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>City</label>
-                  <select value={city} onChange={(e) => setCity(e.target.value)}>
+                  <label htmlFor="auth-city">City</label>
+                  <select id="auth-city" value={city} onChange={(e) => setCity(e.target.value)}>
                     {CITIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -587,12 +587,12 @@ export default function App() {
               </div>
               <div className="row-2">
                 <div className="field">
-                  <label>Allergens</label>
-                  <input value={allergens} onChange={(e) => setAllergens(e.target.value)} placeholder="peanut, shellfish" />
+                  <label htmlFor="auth-allergens">Allergens</label>
+                  <input id="auth-allergens" value={allergens} onChange={(e) => setAllergens(e.target.value)} placeholder="peanut, shellfish" />
                 </div>
                 <div className="field">
-                  <label>Default budget (₹)</label>
-                  <input type="number" value={budget} onChange={(e) => setBudget(e.target.value)} />
+                  <label htmlFor="auth-budget">Default budget (₹)</label>
+                  <input id="auth-budget" type="number" value={budget} onChange={(e) => setBudget(e.target.value)} />
                 </div>
               </div>
             </>
@@ -619,7 +619,7 @@ export default function App() {
             </button>
           </div>
         </form>
-      </div>
+      </main>
     );
   }
 
